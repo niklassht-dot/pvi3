@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PVI GmbH — Photovoltaik Hamburg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:       #0B2545;
+  --navy-mid:   #153E75;
+  --navy-light: #1E5FA0;
+  --blue:       #2980D9;
+  --blue-soft:  #EBF4FC;
+  --amber:      #F59E0B;
+  --amber-warm: #FFFBEB;
+  --white:      #FFFFFF;
+  --off:        #F7F9FB;
+  --gray:       #E2E8F0;
+  --text:       #0B2545;
+  --text-mid:   #334155;
+  --muted:      #64748B;
+  --serif:      'Cormorant Garamond', Georgia, serif;
+  --sans:       'Mulish', sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--white);
+  color:var(--text);
+  font-family:var(--sans);
+  font-weight:400;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+
+/* ─── PAGE SYSTEM ─── */
+.page{display:none;animation:fadeIn .4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ─── NAVBAR ─── */
+header{
+  position:sticky;top:0;z-index:500;
+  background:rgba(11,37,69,.97);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav{
+  max-width:1240px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;height:68px;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:.7rem;
+  text-decoration:none;
+}
+.logo-emblem{
+  width:36px;height:36px;
+  background:var(--amber);
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.logo-emblem svg{width:20px;height:20px;fill:var(--navy)}
+.logo-name{
+  font-family:var(--serif);
+  font-size:1.35rem;font-weight:700;
+  color:#fff;
+  letter-spacing:.01em;
+  line-height:1;
+}
+.logo-name small{
+  display:block;
+  font-family:var(--sans);
+  font-size:.55rem;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);
+  margin-top:2px;
+}
+.nav-links{display:flex;gap:.25rem;list-style:none}
+.nav-links button{
+  background:none;border:none;cursor:pointer;
+  font-family:var(--sans);font-size:.8rem;font-weight:600;
+  letter-spacing:.02em;
+  color:rgba(255,255,255,.65);
+  padding:.45rem .9rem;border-radius:5px;
+  transition:background .2s,color .2s;
+}
+.nav-links button:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-links button.active{color:var(--amber)}
+.nav-cta{
+  background:var(--amber);color:var(--navy);
+  font-family:var(--sans);font-size:.75rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  border:none;cursor:pointer;
+  padding:.6rem 1.4rem;border-radius:5px;
+  transition:background .2s,transform .15s;
+}
+.nav-cta:hover{background:#e08e00;transform:translateY(-1px)}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;overflow:hidden;
+  background:var(--navy);
+  min-height:92vh;
+  display:flex;align-items:center;
+}
+
+/* Hex grid background */
+.hero-hexgrid{
+  position:absolute;inset:0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='92'%3E%3Cpolygon points='40,4 72,22 72,58 40,76 8,58 8,22' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1'/%3E%3C/svg%3E");
+  background-size:80px 92px;
+}
+
+/* Diagonal amber glow */
+.hero-glow{
+  position:absolute;
+  top:-20%;right:-10%;
+  width:700px;height:700px;
+  background:radial-gradient(ellipse at center,
+    rgba(245,158,11,.15) 0%,
+    rgba(41,128,217,.08) 45%,
+    transparent 70%);
+  border-radius:50%;
+  pointer-events:none;
+}
+
+/* Bottom diagonal cut */
+.hero::after{
+  content:'';
+  position:absolute;bottom:-1px;left:0;right:0;
+  height:120px;
+  background:var(--white);
+  clip-path:polygon(0 100%,100% 100%,100% 60%,0 0);
+}
+
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1240px;margin:0 auto;
+  padding:6rem 2.5rem 10rem;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;
+}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(245,158,11,.15);
+  border:1px solid rgba(245,158,11,.3);
+  color:var(--amber);
+  font-size:.7rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  padding:.35rem .9rem;border-radius:100px;
+  margin-bottom:1.75rem;
+}
+.hero-badge::before{
+  content:'';width:6px;height:6px;background:var(--amber);
+  border-radius:50%;animation:blink 2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero-headline{
+  font-family:var(--serif);
+  font-size:clamp(2.8rem,5vw,4.5rem);
+  font-weight:700;line-height:1.08;
+  letter-spacing:-.01em;
+  color:#fff;
+  margin-bottom:1.5rem;
+}
+.hero-headline em{
+  font-style:italic;color:var(--amber);
+  display:block;
+}
+
+.hero-sub{
+  font-size:1.05rem;font-weight:300;
+  color:rgba(255,255,255,.65);
+  max-width:46ch;line-height:1.8;
+  margin-bottom:2.5rem;
+}
+
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+
+.btn-amber{
+  background:var(--amber);color:var(--navy);
+  font-family:var(--sans);font-size:.8rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:.9rem 2rem;border-radius:6px;border:none;
+  cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;
+}
+.btn-amber:hover{background:#e08e00;transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,158,11,.3)}
+
+.btn-outline-white{
+  background:transparent;color:#fff;
+  font-family:var(--sans);font-size:.8rem;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:.9rem 2rem;border-radius:6px;
+  border:1.5px solid rgba(255,255,255,.3);
+  cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;
+}
+.btn-outline-white:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+
+.hero-trust{display:flex;gap:2rem;flex-wrap:wrap}
+.trust-pill{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:.75rem;font-weight:600;color:rgba(255,255,255,.5);
+}
+.trust-pill svg{width:14px;height:14px;stroke:var(--amber);fill:none;flex-shrink:0}
+
+/* Hero right visual */
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+.solar-diagram{
+  width:380px;height:380px;
+  position:relative;
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+.solar-diagram svg{width:100%;height:100%}
+
+/* ─── SECTIONS ─── */
+.section{padding:6rem 0}
+.section-sm{padding:4rem 0}
+.container{max-width:1240px;margin:0 auto;padding:0 2.5rem}
+.container-narrow{max-width:860px;margin:0 auto;padding:0 2.5rem}
+
+.eyebrow{
+  font-family:var(--sans);font-size:.7rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:.75rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.eyebrow::before{content:'';width:2rem;height:2px;background:var(--amber);flex-shrink:0}
+
+h2.section-title{
+  font-family:var(--serif);
+  font-size:clamp(2rem,3.5vw,3.2rem);
+  font-weight:700;line-height:1.12;
+  letter-spacing:-.01em;
+  color:var(--navy);margin-bottom:1.25rem;
+}
+h2.section-title em{font-style:italic;color:var(--blue)}
+
+.section-intro{
+  font-size:1.05rem;font-weight:300;
+  color:var(--muted);line-height:1.8;
+  max-width:58ch;margin-bottom:3.5rem;
+}
+
+/* ─── PROCESS ─── */
+.process-bg{background:var(--off)}
+.process-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  position:relative;gap:0;
+}
+.process-steps::before{
+  content:'';position:absolute;
+  top:36px;left:calc(12.5% + 1rem);right:calc(12.5% + 1rem);
+  height:2px;
+  background:linear-gradient(90deg,var(--amber),var(--blue));
+  z-index:0;
+}
+.step{
+  text-align:center;padding:0 1.5rem 2rem;
+  position:relative;z-index:1;
+}
+.step-circle{
+  width:72px;height:72px;border-radius:50%;
+  background:var(--white);
+  border:2px solid var(--gray);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.5rem;
+  transition:all .3s;
+  position:relative;
+  box-shadow:0 2px 12px rgba(11,37,69,.08);
+}
+.step-circle::after{
+  content:attr(data-num);
+  position:absolute;top:-4px;right:-4px;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--amber);color:var(--navy);
+  font-size:.6rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--white);
+}
+.step:hover .step-circle{border-color:var(--amber);transform:scale(1.05)}
+.step-circle svg{width:28px;height:28px;stroke:var(--navy-light);fill:none;stroke-width:1.75}
+.step-label{
+  font-family:var(--sans);font-size:.65rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:.5rem;
+}
+.step-title{
+  font-family:var(--serif);font-size:1.4rem;font-weight:700;
+  color:var(--navy);margin-bottom:.5rem;
+}
+.step-body{font-size:.85rem;color:var(--muted);line-height:1.7}
+
+/* ─── USP GRID ─── */
+.usp-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+}
+.usp-card{
+  padding:2.25rem 2rem;border-radius:10px;
+  background:var(--white);border:1px solid var(--gray);
+  transition:all .25s;
+  position:relative;overflow:hidden;
+}
+.usp-card::before{
+  content:'';position:absolute;top:0;left:0;
+  width:3px;height:0;background:var(--amber);
+  transition:height .3s;border-radius:0 0 3px 0;
+}
+.usp-card:hover{border-color:var(--amber);transform:translateY(-4px);box-shadow:0 12px 32px rgba(11,37,69,.1)}
+.usp-card:hover::before{height:100%}
+.usp-icon{
+  width:48px;height:48px;border-radius:10px;
+  background:var(--blue-soft);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.25rem;
+}
+.usp-icon svg{width:24px;height:24px;stroke:var(--navy-light);fill:none;stroke-width:1.75}
+.usp-title{
+  font-family:var(--serif);font-size:1.25rem;font-weight:700;
+  color:var(--navy);margin-bottom:.5rem;
+}
+.usp-body{font-size:.875rem;color:var(--muted);line-height:1.7}
+
+/* ─── SERVICES ─── */
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;
+}
+.service-card{
+  border-radius:10px;overflow:hidden;
+  background:var(--navy);
+  color:#fff;
+  padding:2.25rem 2rem;
+  position:relative;
+  transition:transform .25s,box-shadow .25s;
+  cursor:pointer;
+}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(11,37,69,.25)}
+.service-card::after{
+  content:'→';
+  position:absolute;bottom:1.5rem;right:1.5rem;
+  font-size:1.2rem;color:rgba(255,255,255,.2);
+  transition:all .25s;
+}
+.service-card:hover::after{color:var(--amber);transform:translateX(4px)}
+.service-card.light{background:var(--blue-soft);color:var(--navy)}
+.service-card.light::after{color:rgba(11,37,69,.2)}
+.service-card.light:hover::after{color:var(--amber)}
+.service-num{
+  font-family:var(--serif);font-size:3rem;font-weight:700;
+  color:rgba(255,255,255,.08);line-height:1;
+  margin-bottom:.5rem;
+  transition:color .25s;
+}
+.service-card.light .service-num{color:rgba(11,37,69,.07)}
+.service-card:hover .service-num{color:rgba(245,158,11,.15)}
+.service-title{
+  font-family:var(--serif);font-size:1.4rem;font-weight:700;
+  margin-bottom:.75rem;line-height:1.2;
+}
+.service-card.light .service-title{color:var(--navy)}
+.service-desc{font-size:.825rem;font-weight:300;line-height:1.7;color:rgba(255,255,255,.6)}
+.service-card.light .service-desc{color:var(--muted)}
+.service-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.25rem}
+.stag{
+  font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);
+  padding:.2rem .6rem;border-radius:100px;
+}
+.service-card.light .stag{background:rgba(11,37,69,.08);color:var(--navy-mid)}
+
+/* ─── DIAGONAL DIVIDER ─── */
+.diagonal-top{
+  height:80px;background:inherit;
+  clip-path:polygon(0 0,100% 0,100% 100%,0 40%);
+  margin-top:-80px;position:relative;z-index:2;
+}
+.diagonal-bottom{
+  height:80px;background:inherit;
+  clip-path:polygon(0 0,100% 60%,100% 100%,0 100%);
+  margin-bottom:-80px;position:relative;z-index:2;
+}
+
+/* ─── TEAM ─── */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.team-card{
+  border-radius:12px;overflow:hidden;
+  border:1px solid var(--gray);
+  transition:all .25s;background:var(--white);
+}
+.team-card:hover{border-color:var(--navy);transform:translateY(-3px);box-shadow:0 12px 32px rgba(11,37,69,.1)}
+.team-avatar{
+  height:200px;background:var(--blue-soft);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.team-avatar::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:40%;background:linear-gradient(to top,rgba(11,37,69,.15),transparent);
+}
+.avatar-icon{font-size:4rem;opacity:.25}
+.team-body{padding:1.5rem}
+.team-name{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--navy);margin-bottom:.2rem}
+.team-role{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:.75rem}
+.team-bio{font-size:.825rem;color:var(--muted);line-height:1.7}
+.team-cert{
+  margin-top:1rem;padding:.5rem .75rem;
+  background:var(--blue-soft);border-radius:6px;
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy-mid);
+}
+.team-cert svg{width:12px;height:12px;stroke:var(--amber);fill:none;flex-shrink:0}
+
+/* ─── CONTACT ─── */
+.contact-split{
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;
+}
+.contact-info-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.5rem;border-radius:10px;
+  border:1px solid var(--gray);margin-bottom:1rem;
+  transition:border-color .2s;
+}
+.contact-info-item:hover{border-color:var(--amber)}
+.ci-icon{
+  width:42px;height:42px;background:var(--blue-soft);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ci-icon svg{width:20px;height:20px;stroke:var(--navy-light);fill:none;stroke-width:1.75}
+.ci-label{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.ci-value{font-size:.95rem;font-weight:600;color:var(--navy)}
+.ci-sub{font-size:.8rem;color:var(--muted);margin-top:.1rem}
+
+/* Form */
+.form{display:flex;flex-direction:column;gap:1rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-field{display:flex;flex-direction:column;gap:.4rem}
+.form-field label{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-mid)}
+.form-field input,.form-field select,.form-field textarea{
+  font-family:var(--sans);font-size:.9rem;
+  padding:.75rem 1rem;border:1.5px solid var(--gray);border-radius:7px;
+  color:var(--text);background:var(--white);outline:none;
+  transition:border-color .2s;
+}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--navy)}
+.form-field textarea{min-height:110px;resize:vertical}
+.btn-navy{
+  background:var(--navy);color:#fff;
+  font-family:var(--sans);font-size:.8rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:.9rem 2rem;border-radius:6px;border:none;cursor:pointer;
+  transition:all .2s;align-self:flex-start;
+}
+.btn-navy:hover{background:var(--navy-mid);transform:translateY(-2px);box-shadow:0 8px 24px rgba(11,37,69,.25)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--navy);color:rgba(255,255,255,.55);padding:4rem 0 2rem}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;margin-bottom:3rem;
+  padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.footer-brand{
+  font-family:var(--serif);font-size:1.75rem;font-weight:700;
+  color:#fff;margin-bottom:.4rem;
+}
+.footer-brand span{color:var(--amber)}
+.footer-tagline{font-size:.8rem;color:rgba(255,255,255,.4);line-height:1.7;margin-bottom:1.5rem}
+.footer-addr{font-size:.8rem;line-height:1.9;color:rgba(255,255,255,.4)}
+.footer-col h4{
+  font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.4);margin-bottom:1.1rem;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.footer-col button{
+  background:none;border:none;cursor:pointer;
+  font-family:var(--sans);font-size:.825rem;
+  color:rgba(255,255,255,.45);text-align:left;
+  transition:color .2s;padding:0;
+}
+.footer-col button:hover{color:var(--amber)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:.7rem;color:rgba(255,255,255,.25)}
+.footer-legal{display:flex;gap:1.5rem}
+.footer-legal a{font-size:.7rem;color:rgba(255,255,255,.25);text-decoration:none;transition:color .2s}
+.footer-legal a:hover{color:var(--amber)}
+
+/* ─── SUBPAGES ─── */
+.subpage-hero{
+  background:var(--navy);padding:6rem 0 8rem;
+  position:relative;overflow:hidden;
+}
+.subpage-hero::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;
+  height:80px;background:var(--white);
+  clip-path:polygon(0 100%,100% 100%,100% 80%,0 0);
+}
+.subpage-hero .container{position:relative;z-index:1}
+.subhero-eyebrow{
+  font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(245,158,11,.8);margin-bottom:1rem;
+  display:flex;align-items:center;gap:.5rem;
+}
+.subhero-title{
+  font-family:var(--serif);font-size:clamp(2.5rem,4.5vw,4rem);font-weight:700;
+  line-height:1.08;color:#fff;margin-bottom:1.25rem;
+}
+.subhero-title em{font-style:italic;color:var(--amber)}
+.subhero-sub{font-size:1rem;font-weight:300;color:rgba(255,255,255,.6);max-width:52ch;line-height:1.8}
+
+/* Content blocks */
+.content-block{padding:5rem 0}
+.content-block + .content-block{border-top:1px solid var(--gray)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.two-col-wide{display:grid;grid-template-columns:3fr 2fr;gap:5rem;align-items:start}
+.content-visual{
+  background:var(--blue-soft);border-radius:16px;
+  height:320px;display:flex;align-items:center;justify-content:center;
+  font-size:5rem;opacity:.3;border:1px solid var(--gray);
+}
+
+/* Info list */
+.info-list{list-style:none;display:flex;flex-direction:column;gap:.9rem;margin:1.5rem 0}
+.info-list li{
+  display:flex;align-items:flex-start;gap:.75rem;
+  font-size:.9rem;color:var(--text-mid);line-height:1.6;
+}
+.info-list li::before{
+  content:'';width:8px;height:8px;background:var(--amber);
+  border-radius:50%;flex-shrink:0;margin-top:.45rem;
+}
+
+/* Feature boxes */
+.feature-boxes{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem}
+.fbox{
+  padding:1.5rem;border-radius:10px;
+  background:var(--off);border:1px solid var(--gray);
+  transition:border-color .2s;
+}
+.fbox:hover{border-color:var(--amber)}
+.fbox-title{font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:.4rem}
+.fbox-body{font-size:.825rem;color:var(--muted);line-height:1.6}
+
+/* Highlight block */
+.highlight-block{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);
+  border-radius:16px;padding:3rem;color:#fff;
+  position:relative;overflow:hidden;
+}
+.highlight-block::before{
+  content:'';position:absolute;top:-50%;right:-10%;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,158,11,.12) 0%,transparent 65%);
+}
+.highlight-block h3{
+  font-family:var(--serif);font-size:1.75rem;font-weight:700;
+  margin-bottom:1rem;color:#fff;position:relative;
+}
+.highlight-block p{font-size:.9rem;color:rgba(255,255,255,.6);line-height:1.75;position:relative;max-width:52ch}
+.highlight-block .btn-amber{margin-top:1.75rem;position:relative;display:inline-block}
+
+/* Stats row */
+.stats-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:var(--navy);border-radius:12px;
+  overflow:hidden;margin:3rem 0;
+}
+.stat{
+  padding:2rem 1.5rem;text-align:center;
+  border-right:1px solid rgba(255,255,255,.07);
+}
+.stat:last-child{border-right:none}
+.stat-num{
+  font-family:var(--serif);font-size:2.75rem;font-weight:700;
+  color:var(--amber);line-height:1;margin-bottom:.3rem;
+}
+.stat-label{font-size:.75rem;font-weight:500;color:rgba(255,255,255,.45);letter-spacing:.04em}
+
+/* Förder table */
+.foerder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2rem}
+.foerder-card{
+  border-radius:10px;padding:2rem;
+  background:var(--white);border:1px solid var(--gray);
+  transition:all .25s;
+}
+.foerder-card:hover{border-color:var(--navy);box-shadow:0 8px 24px rgba(11,37,69,.1)}
+.foerder-logo{
+  width:48px;height:48px;border-radius:8px;background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.25rem;
+}
+.foerder-logo span{font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--amber)}
+.foerder-name{font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:.5rem}
+.foerder-desc{font-size:.825rem;color:var(--muted);line-height:1.6}
+.foerder-tag{
+  display:inline-block;margin-top:.75rem;
+  font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--navy-mid);background:var(--blue-soft);
+  padding:.2rem .6rem;border-radius:100px;
+}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:.75rem;margin-top:2rem}
+.faq-item{border:1px solid var(--gray);border-radius:10px;overflow:hidden;transition:border-color .2s}
+.faq-item.open{border-color:var(--navy)}
+.faq-q{
+  width:100%;background:none;border:none;cursor:pointer;
+  padding:1.25rem 1.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--sans);font-size:.95rem;font-weight:600;
+  color:var(--navy);text-align:left;
+}
+.faq-q::after{
+  content:'+';font-size:1.25rem;color:var(--amber);
+  transition:transform .25s;flex-shrink:0;
+}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{
+  display:none;padding:0 1.5rem 1.25rem;
+  font-size:.875rem;color:var(--muted);line-height:1.75;
+}
+.faq-item.open .faq-a{display:block}
+
+/* Scroll animation */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<header>
+  <div class="nav">
+    <a class="nav-logo" href="#" onclick="showPage('home',this);return false">
+      <div class="logo-emblem">
+        <svg viewBox="0 0 24 24"><polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5"/><line x1="12" y1="2" x2="12" y2="22" stroke="#0B2545" stroke-width="1.5"/><line x1="2" y1="8.5" x2="22" y2="8.5" stroke="#0B2545" stroke-width="1.5"/><line x1="2" y1="15.5" x2="22" y2="15.5" stroke="#0B2545" stroke-width="1.5"/></svg>
+      </div>
+      <div class="logo-name">PVI GmbH <small>Photovoltaik · Hamburg</small></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><button onclick="showPage('home',this)" class="active">Start</button></li>
+      <li><button onclick="showPage('leistungen',this)">Leistungen</button></li>
+      <li><button onclick="showPage('pvt',this)">PVT-Hybrid</button></li>
+      <li><button onclick="showPage('foerder',this)">Förderung</button></li>
+      <li><button onclick="showPage('mieterstrom',this)">Mieterstrom</button></li>
+      <li><button onclick="showPage('ueber',this)">Über uns</button></li>
+    </ul>
+    <button class="nav-cta" onclick="showPage('kontakt',this)">Anfrage stellen</button>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE: HOME
+════════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-hexgrid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">Hamburg & Norddeutschland</div>
+        <h1 class="hero-headline">
+          Solarenergie.<br>
+          <em>Einfach. Ganzheitlich.</em>
+        </h1>
+        <p class="hero-sub">PVI GmbH begleitet Sie vom ersten Gespräch bis zum laufenden Betrieb — PV-Anlagen, PVT-Hybrid, Speicher und Ladeinfrastruktur aus einer Hand.</p>
+        <div class="hero-btns">
+          <button class="btn-amber" onclick="showPage('kontakt')">Kostenloses Erstgespräch</button>
+          <button class="btn-outline-white" onclick="showPage('leistungen')">Alle Leistungen</button>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-pill">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            DGS-zertifiziert
+          </div>
+          <div class="trust-pill">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            End-to-End Service
+          </div>
+          <div class="trust-pill">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Hamburg seit 2021
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="solar-diagram">
+          <svg viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer ring -->
+            <circle cx="190" cy="190" r="170" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <circle cx="190" cy="190" r="140" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <!-- Solar panel grid -->
+            <g opacity="0.85">
+              <!-- Panel array -->
+              <rect x="80" y="100" width="220" height="150" rx="4" fill="rgba(21,63,117,0.9)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+              <!-- Horizontal lines -->
+              <line x1="80" y1="130" x2="300" y2="130" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+              <line x1="80" y1="160" x2="300" y2="160" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+              <line x1="80" y1="190" x2="300" y2="190" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+              <line x1="80" y1="220" x2="300" y2="220" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+              <!-- Vertical lines -->
+              <line x1="124" y1="100" x2="124" y2="250" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+              <line x1="168" y1="100" x2="168" y2="250" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+              <line x1="212" y1="100" x2="212" y2="250" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+              <line x1="256" y1="100" x2="256" y2="250" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            </g>
+            <!-- Sun -->
+            <circle cx="190" cy="55" r="24" fill="rgba(245,158,11,0.9)"/>
+            <circle cx="190" cy="55" r="16" fill="#F59E0B"/>
+            <!-- Sun rays -->
+            <g stroke="#F59E0B" stroke-width="2" opacity="0.6">
+              <line x1="190" y1="20" x2="190" y2="12"/>
+              <line x1="190" y1="90" x2="190" y2="98"/>
+              <line x1="155" y1="30" x2="149" y2="24"/>
+              <line x1="225" y1="30" x2="231" y2="24"/>
+              <line x1="142" y1="55" x2="134" y2="55"/>
+              <line x1="238" y1="55" x2="246" y2="55"/>
+            </g>
+            <!-- Arrow down from sun to panel -->
+            <line x1="190" y1="80" x2="190" y2="96" stroke="rgba(245,158,11,0.6)" stroke-width="2" stroke-dasharray="4 3"/>
+            <polygon points="190,100 186,92 194,92" fill="rgba(245,158,11,0.6)"/>
+            <!-- House silhouette below -->
+            <g opacity="0.7">
+              <polygon points="150,290 230,290 230,330 150,330" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+              <polygon points="140,292 190,260 240,292" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+            </g>
+            <!-- Wire from panel to house -->
+            <path d="M190 250 L190 258" stroke="rgba(245,158,11,0.5)" stroke-width="2" stroke-dasharray="4 3"/>
+            <!-- Labels -->
+            <text x="190" y="360" text-anchor="middle" font-family="Mulish,sans-serif" font-size="11" fill="rgba(255,255,255,0.3)" letter-spacing="2">SOLARANLAGE · SPEICHER · HAUS</text>
+            <!-- Battery indicator -->
+            <rect x="314" y="160" width="34" height="60" rx="4" fill="rgba(41,128,217,0.3)" stroke="rgba(41,128,217,0.5)" stroke-width="1"/>
+            <rect x="325" y="155" width="12" height="6" rx="2" fill="rgba(41,128,217,0.5)"/>
+            <rect x="317" y="203" width="30" height="14" rx="2" fill="rgba(41,128,217,0.6)"/>
+            <rect x="317" y="190" width="30" height="11" rx="1" fill="rgba(41,128,217,0.45)"/>
+            <rect x="317" y="178" width="30" height="10" rx="1" fill="rgba(41,128,217,0.3)"/>
+            <text x="331" y="235" text-anchor="middle" font-family="Mulish,sans-serif" font-size="8" fill="rgba(255,255,255,0.3)">Speicher</text>
+            <!-- Connecting wire panel→battery -->
+            <path d="M300 175 Q308 175 314 175" stroke="rgba(41,128,217,0.4)" stroke-width="1.5" stroke-dasharray="3 2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section process-bg">
+    <div class="container">
+      <div class="eyebrow">So arbeiten wir</div>
+      <h2 class="section-title">Von der Idee <em>zum laufenden Betrieb</em></h2>
+      <p class="section-intro">Kein Projekt gleicht dem anderen. Deshalb begleiten wir Sie durch jeden Schritt — transparent, persönlich und kompetent.</p>
+      <div class="process-steps">
+        <div class="step reveal">
+          <div class="step-circle" data-num="1">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <div class="step-label">Schritt 1</div>
+          <div class="step-title">Beratung</div>
+          <p class="step-body">Kostenloses Erstgespräch, Bedarfsanalyse und bis zu 3 individuelle Angebotsvarianten für Ihre Immobilie.</p>
+        </div>
+        <div class="step reveal" style="animation-delay:.1s">
+          <div class="step-circle" data-num="2">
+            <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+          </div>
+          <div class="step-label">Schritt 2</div>
+          <div class="step-title">Planung</div>
+          <p class="step-body">Technische Auslegung, Ertragsanalyse, Förderantragstellung und Koordination aller Genehmigungen.</p>
+        </div>
+        <div class="step reveal" style="animation-delay:.2s">
+          <div class="step-circle" data-num="3">
+            <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <div class="step-label">Schritt 3</div>
+          <div class="step-title">Installation</div>
+          <p class="step-body">Professioneller Bau, Inbetriebnahme und Netzanmeldung — alles aus einer Hand, pünktlich und sauber.</p>
+        </div>
+        <div class="step reveal" style="animation-delay:.3s">
+          <div class="step-circle" data-num="4">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="step-label">Schritt 4</div>
+          <div class="step-title">Betrieb</div>
+          <p class="step-body">Digitales Monitoring, Wartung alle 4 Jahre und direkter Ansprechpartner — dauerhaft an Ihrer Seite.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USPs -->
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Warum PVI?</div>
+      <h2 class="section-title">Was uns <em>auszeichnet</em></h2>
+      <p class="section-intro">Wir sind kein Masseninstallateur — wir sind Ihr technischer Berater und Projektpartner für eine Investition, die Jahrzehnte wirkt.</p>
+      <div class="usp-grid">
+        <div class="usp-card reveal">
+          <div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <div class="usp-title">DGS-Zertifizierung</div>
+          <p class="usp-body">Gründerin Helen Bannister ist zertifizierte Solarfachberaterin der Deutschen Gesellschaft für Sonnenenergie — anerkannte Fachkompetenz, keine Selbstauskunft.</p>
+        </div>
+        <div class="usp-card reveal" style="animation-delay:.1s">
+          <div class="usp-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <div class="usp-title">PVT-Spezialisierung</div>
+          <p class="usp-body">Photovoltaik-Thermie kombiniert Strom- und Wärmeerzeugung auf einer Fläche — noch selten angeboten, von PVI gezielt eingesetzt.</p>
+        </div>
+        <div class="usp-card reveal" style="animation-delay:.2s">
+          <div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div class="usp-title">V2G-Kompetenz</div>
+          <p class="usp-body">Vehicle-to-Grid: Ihr Elektroauto wird zum bidirektionalen Stromspeicher. PVI plant und integriert diese Zukunftstechnologie heute schon.</p>
+        </div>
+        <div class="usp-card reveal" style="animation-delay:.1s">
+          <div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+          <div class="usp-title">Förderungs-Expertise</div>
+          <p class="usp-body">Wir navigieren KfW, BAFA und Hamburger Förderprogramme für Sie — Antragsstellung inklusive, Steuerberater und Anwälte im Netzwerk.</p>
+        </div>
+        <div class="usp-card reveal" style="animation-delay:.2s">
+          <div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+          <div class="usp-title">3 Angebotsvarianten</div>
+          <p class="usp-body">Für jede Anfrage entwickeln wir bis zu drei maßgeschneiderte Lösungsoptionen — damit Sie fundiert entscheiden, nicht raten.</p>
+        </div>
+        <div class="usp-card reveal" style="animation-delay:.3s">
+          <div class="usp-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="usp-title">Langzeit-Partnerschaft</div>
+          <p class="usp-body">Wir betreuen Ihre Anlage über den gesamten Lebenszyklus — mit regelmäßigen Inspektionen, Monitoring und direktem Ansprechpartner im Team.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES OVERVIEW -->
+  <section class="section" style="background:var(--off)">
+    <div class="container">
+      <div class="eyebrow">Leistungen</div>
+      <h2 class="section-title">Unser vollständiges <em>Portfolio</em></h2>
+      <p class="section-intro">Von der einfachen Dachanlage bis zum komplexen Gewerbe-Energiesystem — PVI liefert die komplette Lösung.</p>
+      <div class="services-grid">
+        <div class="service-card" onclick="showPage('leistungen')">
+          <div class="service-num">01</div>
+          <div class="service-title">Photovoltaik-Anlagen</div>
+          <p class="service-desc">PV-Systeme für Privat und Gewerbe — Dach, Flachdach und Freifläche. Komplett geplant, installiert und in Betrieb genommen.</p>
+          <div class="service-tags"><span class="stag">Privat</span><span class="stag">Gewerbe</span><span class="stag">MID-konform</span></div>
+        </div>
+        <div class="service-card" onclick="showPage('pvt')">
+          <div class="service-num">02</div>
+          <div class="service-title">PVT-Hybridanlagen</div>
+          <p class="service-desc">Photovoltaik-Thermie: Strom und Wärme aus einer Anlage. Maximale Effizienz auf minimaler Fläche — PVI ist Spezialist.</p>
+          <div class="service-tags"><span class="stag">PVT</span><span class="stag">Wärmepumpe</span><span class="stag">Hybrid</span></div>
+        </div>
+        <div class="service-card" onclick="showPage('leistungen')">
+          <div class="service-num">03</div>
+          <div class="service-title">Batteriespeicher & Notfallstrom</div>
+          <p class="service-desc">Speichern Sie eigenen Solarstrom für Nacht und Schlechtwetter. Notstromfähige Systeme schützen vor Blackouts.</p>
+          <div class="service-tags"><span class="stag">Speicher</span><span class="stag">Notstrom</span></div>
+        </div>
+        <div class="service-card light" onclick="showPage('leistungen')">
+          <div class="service-num">04</div>
+          <div class="service-title">Ladeinfrastruktur & V2G</div>
+          <p class="service-desc">Wallboxen, E-Lademanagement für Gewerbe und bidirektionales V2G — Ihr E-Auto als intelligenter Puffer im Energiesystem.</p>
+          <div class="service-tags"><span class="stag">Wallbox</span><span class="stag">V2G</span><span class="stag">Gewerbe</span></div>
+        </div>
+        <div class="service-card light" onclick="showPage('mieterstrom')">
+          <div class="service-num">05</div>
+          <div class="service-title">Mieterstrom</div>
+          <p class="service-desc">Versorgen Sie Ihre Mieter mit günstigem Solarstrom direkt vom Dach. PVI übernimmt Konzept, Recht und Abrechnung.</p>
+          <div class="service-tags"><span class="stag">Mehrfamilienhaus</span><span class="stag">MFH</span></div>
+        </div>
+        <div class="service-card light" onclick="showPage('foerder')">
+          <div class="service-num">06</div>
+          <div class="service-title">Förderberatung</div>
+          <p class="service-desc">KfW, BAFA, Hamburger Förderprogramme — wir stellen Anträge, koordinieren Steuerberater und maximieren Ihre Förderquote.</p>
+          <div class="service-tags"><span class="stag">KfW</span><span class="stag">BAFA</span><span class="stag">Hamburg</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM TEASER + CTA -->
+  <section class="section">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center">
+        <div>
+          <div class="eyebrow">Das Team</div>
+          <h2 class="section-title">Menschen, <em>denen Sie vertrauen</em></h2>
+          <p style="font-size:.95rem;color:var(--muted);line-height:1.8;margin-bottom:1.75rem">
+            PVI wurde 2021 von Helen Bannister gegründet — einer Wirtschaftsingenieurin mit Spezialisierung auf Erneuerbare Energien und DGS-Zertifizierung. Unser kleines, eingespieltes Team steht für persönliche Betreuung statt anonymem Massengeschäft.
+          </p>
+          <ul class="info-list">
+            <li>Gründerin Helen Bannister, zertifizierte DGS-Solarfachberaterin</li>
+            <li>Regelmäßige Fortbildung und Messebesuche</li>
+            <li>Direkte Erreichbarkeit Mo–Do 09–18 Uhr</li>
+            <li>Partnernetzwerk: Steuerberater, Anwälte, Handwerker</li>
+          </ul>
+          <button class="btn-navy" style="margin-top:2rem" onclick="showPage('ueber')">Unser Team kennenlernen</button>
+        </div>
+        <div class="highlight-block">
+          <h3>Bereit für Ihr Solar­projekt?</h3>
+          <p>Vereinbaren Sie ein kostenloses Erstgespräch. Wir analysieren Ihre Situation und entwickeln individuelle Lösungsvarianten — ohne Verpflichtung.</p>
+          <button class="btn-amber" onclick="showPage('kontakt')">Jetzt Gespräch vereinbaren</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-home -->
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE: LEISTUNGEN
+════════════════════════════════════════════════════ -->
+<div id="page-leistungen" class="page">
+  <div class="subpage-hero">
+    <div class="container">
+      <div class="subhero-eyebrow">Unsere Leistungen</div>
+      <h1 class="subhero-title">Alles aus einer Hand —<br><em>von A bis Z.</em></h1>
+      <p class="subhero-sub">PVI GmbH begleitet Sie über den gesamten Projektzyklus: von der ersten Beratung über Planung und Installation bis zum dauerhaften Betrieb Ihrer Anlage.</p>
+    </div>
+  </div>
+
+  <section class="content-block">
+    <div class="container">
+      <div class="two-col-wide">
+        <div>
+          <div class="eyebrow">Kernleistung</div>
+          <h2 class="section-title">Photovoltaik-Anlagen <em>für Privat & Gewerbe</em></h2>
+          <p style="font-size:.95rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem">
+            Ob Einfamilienhaus, Mehrfamilienhaus oder Gewerbeimmobilie — wir planen, installieren und betreiben Ihre PV-Anlage auf Schrägdach, Flachdach oder Freifläche. Dabei entwickeln wir für jedes Projekt bis zu drei individuelle Varianten und helfen Ihnen, die optimale Wahl zu treffen.
+          </p>
+          <ul class="info-list">
+            <li>Individuelle Ertragsanalyse und Wirtschaftlichkeitsberechnung</li>
+            <li>Technische Auslegung und Systemplanung</li>
+            <li>Professionelle Montage und Inbetriebnahme</li>
+            <li>Netzanmeldung und Behördenkommunikation</li>
+            <li>Digitales Monitoring und Ertragskontrolle</li>
+            <li>Regelmäßige Inspektionen (empfohlen alle 4 Jahre)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="content-visual">☀️</div>
+          <div class="feature-boxes">
+            <div class="fbox"><div class="fbox-title">Schrägdach</div><div class="fbox-body">Optimale Ausrichtung und Neigung für maximale Erträge</div></div>
+            <div class="fbox"><div class="fbox-title">Flachdach</div><div class="fbox-body">Aufständerung für ideale Modulausrichtung</div></div>
+            <div class="fbox"><div class="fbox-title">Gewerbe</div><div class="fbox-body">Großanlagen mit Eigenversorgungskonzept</div></div>
+            <div class="fbox"><div class="fbox-title">Freifläche</div><div class="fbox-body">Bodenmontage für landwirtschaftliche Flächen</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-block" style="background:var(--off)">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="content-visual">🔋</div>
+        </div>
+        <div>
+          <div class="eyebrow">Energiespeicher</div>
+          <h2 class="section-title">Batteriespeicher & <em>Notfallstrom</em></h2>
+          <p style="font-size:.95rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem">
+            Mit einem Batteriespeicher nutzen Sie Ihren selbst erzeugten Solarstrom auch nachts und an bewölkten Tagen. Notstromfähige Systeme machen Sie zudem unabhängig von Netzausfällen.
+          </p>
+          <ul class="info-list">
+            <li>Bedarfsgerechte Speicherdimensionierung</li>
+            <li>Maximierung des Eigenverbrauchsanteils</li>
+            <li>Notstromfähige Systeme für kritische Verbraucher</li>
+            <li>Integration in bestehende PV-Anlagen möglich</li>
+            <li>Intelligentes Energiemanagementsystem</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-block">
+    <div class="container">
+      <div class="two-col-wide">
+        <div>
+          <div class="eyebrow">E-Mobilität</div>
+          <h2 class="section-title">Ladeinfrastruktur & <em>V2G</em></h2>
+          <p style="font-size:.95rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem">
+            Laden Sie Ihr Elektroauto mit eigenem Solarstrom — günstig, sauber, intelligent. V2G (Vehicle-to-Grid) ermöglicht bidirektionales Laden: Ihr Fahrzeug wird zum mobilen Stromspeicher, der Ihr Heimnetz entlasten oder einspeisen kann.
+          </p>
+          <ul class="info-list">
+            <li>Wallbox-Planung und Installation</li>
+            <li>E-Lademanagement für Gewerbe und MFH</li>
+            <li>V2G bidirektionale Ladesysteme</li>
+            <li>Optimierte Integration mit PV-Anlage und Speicher</li>
+          </ul>
+        </div>
+        <div>
+          <div class="content-visual">🚗</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-block" style="background:var(--off)">
+    <div class="container">
+      <div class="eyebrow">Wartung & Service</div>
+      <h2 class="section-title">Langfristig <em>an Ihrer Seite</em></h2>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-num">4 J.</div><div class="stat-label">Inspektionsintervall empfohlen</div></div>
+        <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Digitales Monitoring möglich</div></div>
+        <div class="stat"><div class="stat-num">3</div><div class="stat-label">Angebotsvarianten pro Projekt</div></div>
+        <div class="stat"><div class="stat-num">Mo–Do</div><div class="stat-label">Direkt erreichbar 09–18 Uhr</div></div>
+      </div>
+      <p style="font-size:.95rem;color:var(--muted);line-height:1.8;max-width:60ch">
+        Eine PV-Anlage ist eine Investition für 25+ Jahre. Wir bleiben Ihr Ansprechpartner über den gesamten Betriebszeitraum — mit regelmäßigen Inspektionen, digitalem Monitoring und schneller Reaktion bei Auffälligkeiten.
+      </p>
+    </div>
+  </section>
+
+  <section class="content-block">
+    <div class="container" style="text-align:center">
+      <h2 class="section-title">Bereit für <em>Ihr Projekt?</em></h2>
+      <p style="font-size:1rem;color:var(--muted);max-width:48ch;margin:0 auto 2rem;line-height:1.8">Vereinbaren Sie ein kostenloses Erstgespräch. Wir melden uns innerhalb von 24 Stunden.</p>
+      <button class="btn-amber" onclick="showPage('kontakt')">Jetzt anfragen — kostenlos</button>
+    </div>
+  </section>
+</div><!-- /page-leistungen -->
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE: PVT-HYBRID
+════════════════════════════════════════════════════ -->
+<div id="page-pvt" class="page">
+  <div class="subpage-hero">
+    <div class="container">
+      <div class="subhero-eyebrow">PVT-Hybridanlagen</div>
+      <h1 class="subhero-title">Strom und Wärme —<br><em>aus einer Anlage.</em></h1>
+      <p class="subhero-sub">Photovoltaik-Thermie (PVT) ist die effizienteste Nutzung Ihrer Dachfläche. PVI GmbH gehört zu den wenigen Anbietern in Hamburg mit echter PVT-Spezialisierung.</p>
+    </div>
+  </div>
+
+  <section class="content-block">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="eyebrow">Was ist PVT?</div>
+          <h2 class="section-title">Doppelte Energie aus <em>einer Fläche</em></h2>
+          <p style="font-size:.95rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem">
+            PVT-Module erzeugen gleichzeitig Solarstrom (wie klassische PV) und Wärme (wie Solarthermie). Die integrierte Wärmetauscher-Schicht entzieht den Modulen Wärme, die sonst verloren geht — und erhöht gleichzeitig die Effizienz der Stromerzeugung.
+          </p>
+          <ul class="info-list">
+            <li>Bis zu 3× mehr Energieertrag pro m² als reine PV</li>
+            <li>Strom für Eigenverbrauch, Netzeinspeisung oder Speicher</li>
+            <li>Wärme für Heizungsunterstützung, Warmwasser oder Wärmepumpe</li>
+            <li>Ideal für Gebäude mit hohem Wärme- und Strombedarf</li>
+            <li>Besonders geeignet in Kombination mit Wärmepumpen</li>
+          </ul>
+        </div>
+        <div>
+          <div class="content-visual" style="height:260px;font-size:4rem">🌡️☀️</div>
+          <div class="feature-boxes" style="margin-top:1rem">
+            <div class="fbox"><div class="fbox-title">Strom</div><div class="fbox-body">Solarstrom wie bei klassischer PV</div></div>
+            <div class="fbox"><div class="fbox-title">Wärme</div><div class="fbox-body">Wärme für Heizung & Warmwasser</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-block" style="background:var(--off)">
+    <div class="container">
+      <div class="eyebrow">Einsatzbereiche</div>
+      <h2 class="section-title">Wann lohnt sich <em>PVT?</em></h2>
+      <div class="usp-grid" style="margin-top:2rem">
+        <div class="usp-card"><div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div><div class="usp-title">Wohngebäude</div><p class="usp-body">Kombination mit Wärmepumpe oder Fußbodenheizung — maximale Eigenversorgung mit Strom und Wärme.</p></div>
+        <div class="usp-card"><div class="usp-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><div class="usp-title">Gewerbeimmobilien</div><p class="usp-body">Hoher Wärme- und Strombedarf in Produktion, Hotel oder Pflege — PVT deckt beide Bedarfe wirtschaftlich.</p></div>
+        <div class="usp-card"><div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg></div><div class="usp-title">Mehrfamilienhäuser</div><p class="usp-body">Warmwasserversorgung für viele Wohneinheiten plus Mieterstrom — ideal für Bestandsgebäude mit begrenzter Fläche.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-block">
+    <div class="container">
+      <div class="highlight-block">
+        <h3>PVT-Beratung durch Spezialisten</h3>
+        <p>PVT ist komplex — die Auslegung erfordert Expertise in Anlagentechnik, Wärmebedarf und Systemintegration. Helen Bannister berät Sie fundiert und ohne Herstellerbindung.</p>
+        <button class="btn-amber" onclick="showPage('kontakt')">PVT-Erstgespräch anfragen</button>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-pvt -->
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE: FÖRDERBERATUNG
+════════════════════════════════════════════════════ -->
+<div id="page-foerder" class="page">
+  <div class="subpage-hero">
+    <div class="container">
+      <div class="subhero-eyebrow">Förderberatung</div>
+      <h1 class="subhero-title">Keine Förderung <em>verschenken.</em></h1>
+      <p class="subhero-sub">Deutsche Förderprogramme für PV-Anlagen sind komplex und ändern sich laufend. PVI GmbH navigiert für Sie durch KfW, BAFA und Hamburger Förderungen — Antragsstellung inklusive.</p>
+    </div>
+  </div>
+
+  <section class="content-block">
+    <div class="container">
+      <div class="eyebrow">Förderprogramme</div>
+      <h2 class="section-title">Welche Förderungen <em>gibt es?</em></h2>
+      <div class="foerder-grid">
+        <div class="foerder-card">
+          <div class="foerder-logo"><span>KfW</span></div>
+          <div class="foerder-name">KfW Energieeffizienz</div>
+          <p class="foerder-desc">Zinsgünstige Kredite und Zuschüsse für PV-Anlagen, Batteriespeicher und energetische Sanierungen über die Kreditanstalt für Wiederaufbau.</p>
+          <span class="foerder-tag">Kredit & Zuschuss</span>
+        </div>
+        <div class="foerder-card">
+          <div class="foerder-logo"><span>BAF</span></div>
+          <div class="foerder-name">BAFA Bundesförderung</div>
+          <p class="foerder-desc">Bundesförderung für effiziente Gebäude (BEG) — Zuschüsse für Wärmepumpen in Kombination mit PVT und andere Effizienzmaßnahmen.</p>
+          <span class="foerder-tag">Zuschuss</span>
+        </div>
+        <div class="foerder-card">
+          <div class="foerder-logo"><span>HH</span></div>
+          <div class="foerder-name">Hamburger Förderprogramme</div>
+          <p class="foerder-desc">Die IFB Hamburg und die Hamburger Klimaschutzoffensive bieten ergänzende Regionalförderungen für Solar, Speicher und E-Mobilität.</p>
+          <span class="foerder-tag">Regional</span>
+        </div>
+        <div class="foerder-card">
+          <div class="foerder-logo"><span>EEG</span></div>
+          <div class="foerder-name">EEG-Einspeisevergütung</div>
+          <p class="foerder-desc">Gesetzlich festgelegte Vergütung für ins Netz eingespeisten Solarstrom über das Erneuerbare-Energien-Gesetz — sicher und planbar.</p>
+          <span class="foerder-tag">Einspeisung</span>
+        </div>
+        <div class="foerder-card">
+          <div class="foerder-logo"><span>StR</span></div>
+          <div class="foerder-name">Steuerliche Vorteile</div>
+          <p class="foerder-desc">Umsatzsteuer-Nullsatz für PV-Anlagen bis 30 kWp, Abschreibungsmöglichkeiten für Gewerbetreibende — wir koordinieren Ihren Steuerberater.</p>
+          <span class="foerder-tag">Steuer</span>
+        </div>
+        <div class="foerder-card">
+          <div class="foerder-logo"><span>MS</span></div>
+          <div class="foerder-name">Mieterstromzuschlag</div>
+          <p class="foerder-desc">Gesetzlicher Förderzuschlag für Mieterstromkonzepte in Mehrfamilienhäusern — attraktiv für Vermieter, günstig für Mieter.</p>
+          <span class="foerder-tag">Mieterstrom</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-block" style="background:var(--off)">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="eyebrow">Unser Service</div>
+          <h2 class="section-title">Wir beantragen <em>für Sie</em></h2>
+          <p style="font-size:.95rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem">
+            Förderanträge scheitern oft an formalen Fehlern oder verpassten Fristen. PVI GmbH übernimmt die vollständige Antragstellung — und hält Sie über Änderungen informiert.
+          </p>
+          <ul class="info-list">
+            <li>Vollständige Prüfung aller relevanten Förderprogramme für Ihr Projekt</li>
+            <li>Antragstellung und Fristenkontrolle</li>
+            <li>Koordination mit Steuerberatern und Anwälten</li>
+            <li>Aktuelles Wissen durch regelmäßige DGS-Fortbildungen</li>
+            <li>Nachbetreuung bei Rückfragen der Behörden</li>
+          </ul>
+        </div>
+        <div class="highlight-block">
+          <h3>Kostenlose Förder­prüfung</h3>
+          <p>Wir analysieren im Erstgespräch, welche Förderprogramme für Ihre konkrete Situation anwendbar sind — ohne Verpflichtung.</p>
+          <button class="btn-amber" onclick="showPage('kontakt')">Jetzt anfragen</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-block">
+    <div class="container">
+      <div class="eyebrow">Häufige Fragen</div>
+      <h2 class="section-title">FAQ <em>Förderung</em></h2>
+      <div class="faq-list" style="max-width:760px">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Wann muss der Förderantrag gestellt werden?</button>
+          <div class="faq-a">Bei den meisten Programmen muss der Antrag <strong>vor Beginn der Installation</strong> gestellt werden. Wir stellen sicher, dass alle Fristen eingehalten werden.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Kann ich KfW und BAFA kombinieren?</button>
+          <div class="faq-a">Ja, in vielen Fällen ist eine Kombination verschiedener Förderprogramme möglich. Wir prüfen für Ihr Projekt, welche Kombinationen zulässig und sinnvoll sind.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Wie hoch ist die Einspeisevergütung aktuell?</button>
+          <div class="faq-a">Die EEG-Einspeisevergütung wird monatlich angepasst. Im Erstgespräch nennen wir Ihnen den aktuellen Satz und berechnen die Wirtschaftlichkeit Ihrer Anlage damit.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Gilt die Umsatzsteuerbefreiung für alle PV-Anlagen?</button>
+          <div class="faq-a">Der Nullsteuersatz gilt für Anlagen bis 30 kWp auf Wohngebäuden und vergleichbaren Gebäuden. Für größere Gewerbeanlagen gelten andere Regelungen — wir klären dies individuell.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-foerder -->
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE: MIETERSTROM
+════════════════════════════════════════════════════ -->
+<div id="page-mieterstrom" class="page">
+  <div class="subpage-hero">
+    <div class="container">
+      <div class="subhero-eyebrow">Mieterstrom</div>
+      <h1 class="subhero-title">Solarstrom direkt <em>für Ihre Mieter.</em></h1>
+      <p class="subhero-sub">Mieterstromkonzepte steigern den Wert Ihrer Immobilie, schaffen Einnahmen und ermöglichen Ihren Mietern günstigen, grünen Strom — direkt vom Dach.</p>
+    </div>
+  </div>
+
+  <section class="content-block">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="eyebrow">Das Konzept</div>
+          <h2 class="section-title">Wie funktioniert <em>Mieterstrom?</em></h2>
+          <p style="font-size:.95rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem">
+            Beim Mieterstrommodell erzeugt die PV-Anlage auf Ihrem Mehrfamilienhaus Strom, der direkt an die Mieter im Gebäude geliefert wird — ohne Nutzung des öffentlichen Netzes. Vermieter erhalten einen gesetzlichen Mieterstromzuschlag, Mieter zahlen weniger als beim Versorger.
+          </p>
+          <ul class="info-list">
+            <li>Gesetzlicher Mieterstromzuschlag für Vermieter</li>
+            <li>Mieter sparen gegenüber Netzstromtarif</li>
+            <li>Wertsteigerung der Immobilie</li>
+            <li>Kombination mit Batteriespeicher möglich</li>
+            <li>Messung, Abrechnung und Verwaltung durch PVI koordiniert</li>
+          </ul>
+        </div>
+        <div>
+          <div class="content-visual">🏢</div>
+          <div class="feature-boxes" style="margin-top:1rem">
+            <div class="fbox"><div class="fbox-title">Vermieter</div><div class="fbox-body">Zusatzeinnahmen durch Mieterstromzuschlag</div></div>
+            <div class="fbox"><div class="fbox-title">Mieter</div><div class="fbox-body">Günstiger Solarstrom unter Netztarif</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-block" style="background:var(--off)">
+    <div class="container">
+      <div class="eyebrow">Unser Leistungsumfang</div>
+      <h2 class="section-title">Was PVI <em>übernimmt</em></h2>
+      <div class="usp-grid" style="margin-top:2rem">
+        <div class="usp-card"><div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div><div class="usp-title">Konzeptentwicklung</div><p class="usp-body">Wirtschaftlichkeitsanalyse, Auslegung und Prüfung der rechtlichen Rahmenbedingungen für Ihr Objekt.</p></div>
+        <div class="usp-card"><div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div><div class="usp-title">Installation</div><p class="usp-body">PV-Anlage, Messkonzept und Zählerinfrastruktur für Mieterstrom — professionell und normgerecht.</p></div>
+        <div class="usp-card"><div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><div class="usp-title">Recht & Abrechnung</div><p class="usp-body">Koordination der rechtlichen Anforderungen, Mieterstromverträge und Abrechnungsprozesse mit Fachpartnern.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-block">
+    <div class="container" style="text-align:center">
+      <div class="highlight-block" style="text-align:left;max-width:680px;margin:0 auto">
+        <h3>Für Eigentümer von Mehrfamilienhäusern</h3>
+        <p>Mieterstrom lohnt sich besonders für Objekte ab 4 Wohneinheiten in Hamburg. Sprechen Sie uns an — wir prüfen Ihr Objekt kostenlos auf Eignung und Wirtschaftlichkeit.</p>
+        <button class="btn-amber" onclick="showPage('kontakt')">Objekt prüfen lassen</button>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-mieterstrom -->
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE: ÜBER UNS
+════════════════════════════════════════════════════ -->
+<div id="page-ueber" class="page">
+  <div class="subpage-hero">
+    <div class="container">
+      <div class="subhero-eyebrow">Über PVI GmbH</div>
+      <h1 class="subhero-title">Gegründet aus Überzeugung —<br><em>nicht aus Kalkül.</em></h1>
+      <p class="subhero-sub">PVI GmbH wurde 2021 in Hamburg gegründet, um Photovoltaik so anzubieten, wie es sein sollte: technisch kompetent, persönlich und ganzheitlich.</p>
+    </div>
+  </div>
+
+  <section class="content-block">
+    <div class="container">
+      <div class="two-col" style="align-items:center">
+        <div>
+          <div class="eyebrow">Unsere Geschichte</div>
+          <h2 class="section-title">Ein Unternehmen mit <em>Haltung</em></h2>
+          <p style="font-size:.95rem;color:var(--muted);line-height:1.8;margin-bottom:1.25rem">
+            Helen Bannister gründete PVI GmbH am 4. März 2021 — mit dem Ziel, Solarenergie für Hamburgerinnen und Hamburger zugänglich zu machen, ohne Kompromisse bei Qualität und Beratungstiefe einzugehen.
+          </p>
+          <p style="font-size:.95rem;color:var(--muted);line-height:1.8;margin-bottom:1.75rem">
+            Als Wirtschaftsingenieurin mit Schwerpunkt Erneuerbare Energien und DGS-zertifizierte Solarfachberaterin bringt sie die Verbindung aus technischem Know-how und wirtschaftlichem Blick mit, die ganzheitliche Energieberatung erfordert.
+          </p>
+          <div class="feature-boxes">
+            <div class="fbox"><div class="fbox-title">Gegründet 2021</div><div class="fbox-body">Hamburg, Amtsgericht HRB 167523</div></div>
+            <div class="fbox"><div class="fbox-title">2–10 Mitarbeitende</div><div class="fbox-body">Persönliche Betreuung statt Massengeschäft</div></div>
+          </div>
+        </div>
+        <div class="content-visual" style="height:360px;font-size:4rem">🌱</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-block" style="background:var(--off)">
+    <div class="container">
+      <div class="eyebrow">Das Team</div>
+      <h2 class="section-title">Menschen, die <em>für Sie arbeiten</em></h2>
+      <div class="team-grid" style="margin-top:2.5rem">
+        <div class="team-card">
+          <div class="team-avatar"><div class="avatar-icon">👩‍💼</div></div>
+          <div class="team-body">
+            <div class="team-name">Helen Bannister</div>
+            <div class="team-role">Gründerin & Geschäftsführerin</div>
+            <p class="team-bio">Wirtschaftsingenieurin mit Schwerpunkt Erneuerbare Energien. Ausgebildete Solarfachberaterin der DGS mit tiefem Verständnis für technische und wirtschaftliche Zusammenhänge in der Photovoltaik.</p>
+            <div class="team-cert">
+              <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              DGS-Solarfachberaterin
+            </div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><div class="avatar-icon">👨‍🔧</div></div>
+          <div class="team-body">
+            <div class="team-name">Mohamad Alshurbaji</div>
+            <div class="team-role">Projektingenieur</div>
+            <p class="team-bio">Technische Planung und Umsetzung von PV-, PVT- und Speicherprojekten. Verantwortlich für Systemauslegung, Montagekoordination und Inbetriebnahme.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><div class="avatar-icon">👩‍💻</div></div>
+          <div class="team-body">
+            <div class="team-name">Nina Müller</div>
+            <div class="team-role">Projektbegleitung & Kundenbetreuung</div>
+            <p class="team-bio">Koordination von Kundenprojekten, Förderantragsbearbeitung und Schnittstellenmanagement zwischen Kunden, Behörden und Partnern.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-block">
+    <div class="container">
+      <div class="eyebrow">Unsere Werte</div>
+      <h2 class="section-title">Wofür wir <em>stehen</em></h2>
+      <div class="usp-grid" style="margin-top:2rem">
+        <div class="usp-card"><div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="usp-title">Transparenz</div><p class="usp-body">Klare Angebote, ehrliche Wirtschaftlichkeitsberechnungen — keine versteckten Kosten, keine Versprechen, die wir nicht halten können.</p></div>
+        <div class="usp-card"><div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="usp-title">Kompetenz</div><p class="usp-body">DGS-zertifizierte Beratung, kontinuierliche Fortbildung und ein Partnernetzwerk aus Spezialisten — technisch und rechtlich auf dem neuesten Stand.</p></div>
+        <div class="usp-card"><div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><div class="usp-title">Engagement</div><p class="usp-body">Wir glauben an die Energiewende — nicht als Marktslogan, sondern als persönliche Überzeugung, die unsere Arbeit antreibt.</p></div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-ueber -->
+
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE: KONTAKT
+════════════════════════════════════════════════════ -->
+<div id="page-kontakt" class="page">
+  <div class="subpage-hero">
+    <div class="container">
+      <div class="subhero-eyebrow">Kontakt</div>
+      <h1 class="subhero-title">Sprechen Sie mit <em>uns.</em></h1>
+      <p class="subhero-sub">Wir melden uns innerhalb von 24 Stunden. Erreichbar Mo–Do 09–18 Uhr — telefonisch oder per E-Mail.</p>
+    </div>
+  </div>
+
+  <section class="content-block">
+    <div class="container">
+      <div class="contact-split">
+        <div>
+          <div class="eyebrow">Direkt erreichbar</div>
+          <h2 class="section-title" style="margin-bottom:2rem">Kontakt­informationen</h2>
+
+          <div class="contact-info-item">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg></div>
+            <div>
+              <div class="ci-label">Telefon</div>
+              <div class="ci-value">+49 40 21 09 19 09-0</div>
+              <div class="ci-sub">Mo–Do 09:00–18:00 Uhr</div>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div>
+              <div class="ci-label">E-Mail</div>
+              <div class="ci-value">projekte@pv-i.de</div>
+              <div class="ci-sub">Antwort innerhalb von 24 Stunden</div>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <div class="ci-label">Adresse</div>
+              <div class="ci-value">Zimmerstr. 43, 22085 Hamburg</div>
+              <div class="ci-sub">Barmbek-Süd · Hamburg</div>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <div>
+              <div class="ci-label">LinkedIn</div>
+              <div class="ci-value">linkedin.com/company/pv-i</div>
+              <div class="ci-sub">Folgen Sie uns für Neuigkeiten</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="eyebrow">Anfrage stellen</div>
+          <h2 class="section-title" style="margin-bottom:2rem">Kostenloses <em>Erstgespräch</em></h2>
+          <div class="form">
+            <div class="form-row">
+              <div class="form-field"><label>Vorname</label><input type="text" placeholder="Max"></div>
+              <div class="form-field"><label>Nachname</label><input type="text" placeholder="Mustermann"></div>
+            </div>
+            <div class="form-field"><label>E-Mail</label><input type="email" placeholder="max@beispiel.de"></div>
+            <div class="form-field"><label>Telefon</label><input type="tel" placeholder="+49 40 ..."></div>
+            <div class="form-field">
+              <label>Thema</label>
+              <select>
+                <option>PV-Anlage Privat</option>
+                <option>PV-Anlage Gewerbe</option>
+                <option>PVT-Hybridanlage</option>
+                <option>Batteriespeicher</option>
+                <option>Ladeinfrastruktur / V2G</option>
+                <option>Mieterstrom</option>
+                <option>Förderberatung</option>
+                <option>Wartung / Monitoring</option>
+                <option>Sonstiges</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Objekt-Typ</label>
+              <select>
+                <option>Einfamilienhaus</option>
+                <option>Mehrfamilienhaus</option>
+                <option>Gewerbeimmobilie</option>
+                <option>Freifläche</option>
+                <option>Sonstiges</option>
+              </select>
+            </div>
+            <div class="form-field"><label>Nachricht</label><textarea placeholder="Beschreiben Sie kurz Ihr Projekt oder Ihre Frage..."></textarea></div>
+            <button class="btn-navy">Anfrage absenden →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-kontakt -->
+
+
+<!-- ═══════════ FOOTER (global) ═══════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">PVI<span>.</span></div>
+        <p class="footer-tagline">Photovoltaik · Installation · Innovation · Investition<br>Hamburg & Norddeutschland seit 2021</p>
+        <div class="footer-addr">
+          Zimmerstr. 43 · 22085 Hamburg<br>
+          projekte@pv-i.de<br>
+          +49 40 21 09 19 09-0<br>
+          Mo–Do 09–18 Uhr
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Leistungen</h4>
+        <ul>
+          <li><button onclick="showPage('leistungen')">Photovoltaik</button></li>
+          <li><button onclick="showPage('pvt')">PVT-Hybrid</button></li>
+          <li><button onclick="showPage('leistungen')">Batteriespeicher</button></li>
+          <li><button onclick="showPage('leistungen')">Ladeinfrastruktur</button></li>
+          <li><button onclick="showPage('mieterstrom')">Mieterstrom</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Unternehmen</h4>
+        <ul>
+          <li><button onclick="showPage('ueber')">Über PVI</button></li>
+          <li><button onclick="showPage('ueber')">Team</button></li>
+          <li><button onclick="showPage('foerder')">Förderberatung</button></li>
+          <li><button onclick="showPage('kontakt')">Kontakt</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Rechtliches</h4>
+        <ul>
+          <li><button>Impressum</button></li>
+          <li><button>Datenschutz</button></li>
+          <li><button>AGB</button></li>
+          <li><button>LinkedIn</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 PVI GmbH Hamburg · Amtsgericht Hamburg HRB 167523</span>
+      <div class="footer-legal">
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+        <a href="#">AGB</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showPage(id, btn) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Show target
+  const target = document.getElementById('page-' + id);
+  if (target) target.classList.add('active');
+  // Update nav active state
+  document.querySelectorAll('#navLinks button').forEach(b => b.classList.remove('active'));
+  if (btn && btn.tagName === 'BUTTON') {
+    btn.classList.add('active');
+  } else {
+    // find matching nav button
+    document.querySelectorAll('#navLinks button').forEach(b => {
+      if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + id + "'")) {
+        b.classList.add('active');
+      }
+    });
+  }
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  // Re-trigger reveal animations
+  setTimeout(triggerReveal, 100);
+}
+
+function triggerReveal() {
+  document.querySelectorAll('.page.active .reveal').forEach((el, i) => {
+    setTimeout(() => {
+      el.classList.add('visible');
+    }, i * 80);
+  });
+}
+
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  item.classList.toggle('open');
+}
+
+// Initial reveal on load
+setTimeout(triggerReveal, 200);
+</script>
+</body>
+</html>
